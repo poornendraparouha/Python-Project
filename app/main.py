@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from app.config.database import db
 
 app = FastAPI();
 
@@ -6,9 +7,3 @@ app = FastAPI();
 
 def home():
     return {"success": True, "message": "server started"}
-    
-@app.get("/health")
-def health_check():
-    return {
-        "status": "healthy"
-    }
